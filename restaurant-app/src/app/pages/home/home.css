@@ -1,0 +1,520 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a{
+    color: black;
+    text-decoration: none;
+}
+
+ul{
+    list-style-type:none
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    font-family: def;
+}
+
+@font-face {
+    font-family: def;
+    src: url("/src/assets/fonts/Arvo-Regular.ttf");
+}
+
+@font-face {
+    font-family: title;
+    src: url("/src/assets/fonts/PermanentMarker-Regular.ttf");
+}
+
+
+.navigation .main-h{
+    font-size: 35px;
+}
+
+.nav-box{
+    width: 100%;
+    height: 10%;
+    background-color: #fbfbfb;
+    position: fixed;
+    box-shadow: 0px 0px 8px 1px grey;
+    top:0px
+}
+
+.navigation{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    margin: auto;
+    height: 100%;
+
+}
+
+.navigation h1{
+    height: 136px;
+}
+
+.list ul{
+    display: flex;
+    column-gap: 25px;
+}
+
+.list ul li a{
+    color: black;
+}
+
+.list ul li a:hover{
+    color: #FC830A;
+    transition-duration: 0.2s;
+}
+
+.header{
+    background-image: url("https://as2.ftcdn.net/jpg/03/57/77/49/1000_F_357774943_0w3r49jRje1K9PH76DcGuNe2ED6qeSmV.jpg");
+    background-repeat: no-repeat;
+    background-size: cover; 
+    height: 80%;
+    box-shadow: 0px 0px 8px 1px grey; 
+
+}
+
+
+
+.title-org{
+    color: #FC830A;
+}
+
+.main-title{
+    width: 80%;
+    margin: auto;
+    margin-top:50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 30px;
+    
+}
+
+.main-title h2{
+    font-size:65px;
+    font-family: title;
+    padding-top: 100px;
+
+}
+
+.main-btn{
+    border: none;
+    background-color: #FC830A;
+    color: white;
+    padding:10px;
+    border-radius: 100px;
+    font-family: def;
+    width: 20%;
+    cursor: pointer;
+
+}
+
+.content{
+    margin-top: 30px;
+}
+
+.main{
+    display: flex;
+    width: 80%;
+    margin: auto;
+    margin-top:30px;
+}
+
+#foods{
+    display: flex;
+    flex-wrap: wrap;
+    width: 80%;
+    column-gap:46px;
+    margin: auto;
+    row-gap: 50px;
+}
+
+
+
+.food-img{
+    width: 100%;
+}
+
+.title{
+    font-size: 17px;
+    font-family: def;
+    height: 30px;
+}
+
+.card{
+    box-shadow: 0px 0px 8px 1px #888888; 
+    border-radius: 10px;  
+    width: 30%;
+
+}
+
+.shp{
+    width: 0%;
+    margin: auto;
+}
+
+
+.priceBtn{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top:15px
+}
+
+.btn{
+    border: none;
+    background-color: #FC830A;
+    color: white;
+    padding:10px;
+    border-radius: 8px;
+    width: 50%;
+    cursor: pointer;
+    font-family: def;
+}
+
+.btn:hover{
+    box-shadow: 0px 0px 4px 1px #888888; 
+    transform: translateY(-2px); 
+    transition: 0.2s;
+
+}
+
+.btn:active{
+    transform: scale(0.90);
+    box-shadow: 0px 0px 4px 1px #888888;
+    transition: 0.2s;
+}
+
+.cardBody{
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pr{
+    font-weight: bold;
+    font-size: 18px;
+    font-family: def;
+}
+
+
+.nutVeg{
+    display: flex;
+    justify-content: space-between;
+    row-gap: 20px;
+    padding-top: 10px;
+}
+
+.nutVeg p{
+    font-size: 13px;
+}
+
+#category, #spiciness {
+    padding: 10px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    width: 80%;
+}
+
+#category:hover {
+    border-color: #FC830A;
+}
+
+#category:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 2px rgba(74,144,226,0.2);
+}
+
+.clear-filter {
+    padding: 10px 16px;
+    margin-left: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #FC830A;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 27%;
+}
+
+.clear-filter:hover {
+    background: red;
+    box-shadow: 0px 0px 4px 1px #888888; 
+    transform: translateY(-2px); 
+    transition: 0.2s;
+}
+
+.clear-filter:active{
+    transform: scale(0.90);
+    box-shadow: 0px 0px 4px 1px #888888;
+    transition: 0.2s;
+}
+
+.clear-filter:disabled {
+    background: #ffd1a3;
+    cursor: not-allowed;
+}
+
+.content-nav{
+    height: 100%;
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top:100px;
+}
+
+.chs-category, .spic-catg, .veg-nut, .filter-btns{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top:20px
+}
+
+.chs-category{
+    padding-top: 0px;
+}
+
+.veg-nut{
+    justify-content: space-around;
+}
+
+
+.veg-nut label{
+    font-size: 13px;
+}
+
+.veg-nut label input{
+    accent-color: #FC830A;
+}
+
+.navigation .ics{
+    display: none;
+}
+
+footer{
+    width:100%;
+    background:#111;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 10%;
+    margin-top:40px;
+    font-size:14px;
+}
+
+.footer-icons{
+    display:flex;
+    column-gap:15px;
+}
+
+.footer-icons a{
+    color:white;
+    font-size:16px;
+}
+
+.footer-icons a:hover{
+    color:#FC830A;
+}
+@media (max-width: 768px) {
+    .main{
+        column-gap: 10px;
+    }
+
+    .list{
+        display: none;
+    }
+
+    .navigation .ics{
+        display: block;
+        font-size: 25px;
+        cursor: pointer;
+        display: flex;
+        column-gap: 20px;
+    }
+
+    .navigation .ics{
+        color: #FC830A;
+        
+    }
+
+    .navigation .ics a i{
+        color: #FC830A;
+        
+    }
+
+    .navigation .ics i:hover{
+        transform: translateY(-2px); 
+        transition: 0.2s;
+    }
+
+    .header{
+        background-image: url("https://as2.ftcdn.net/jpg/03/57/77/49/1000_F_357774943_0w3r49jRje1K9PH76DcGuNe2ED6qeSmV.jpg");
+        background-repeat: no-repeat;
+        background-size: cover; 
+        height: 45%;
+        box-shadow: 0px 0px 8px 1px grey; 
+
+    }
+
+    .main-title h2{
+        font-size:35px;
+        padding-top: 65px;
+
+    }
+
+    .main-btn{
+        width: 30%;
+    }
+
+    .title{
+        font-size: 17px;
+        font-family: def;
+        height: 30px;
+    }
+
+    .card{
+        width: 100%;
+    }
+
+    .shp{
+        width: 0%;
+        margin: auto;
+    }
+
+
+    .priceBtn{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top:15px
+    }
+
+    .btn{
+        border: none;
+        background-color: #FC830A;
+        color: white;
+        padding:10px;
+        border-radius: 8px;
+        width: 50%;
+        cursor: pointer;
+        font-family: def;
+    }
+
+    .btn:hover{
+        box-shadow: 0px 0px 4px 1px #888888; 
+        transform: translateY(-2px); 
+        transition: 0.2s;
+
+    }
+
+    .btn:active{
+        transform: scale(0.90);
+        box-shadow: 0px 0px 4px 1px #888888;
+        transition: 0.2s;
+    }
+
+    .cardBody{
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pr{
+        font-weight: bold;
+        font-size: 18px;
+        font-family: def;
+    }
+
+
+    .nutVeg{
+        display: flex;
+        justify-content: space-between;
+        row-gap: 20px;
+        padding-top: 10px;
+    }
+
+    .nutVeg p{
+        font-size: 13px;
+    }
+
+    #category, #spiciness {
+        padding: 8px 0px;
+        width: 100%;
+    }
+
+    .content-nav{
+        width: 30%;
+        top:90px;
+    }
+
+
+    .veg-nut{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding-top:20px
+    }
+
+    .chs-category{
+        padding-top: 0px;
+    }
+
+    .veg-nut{
+        justify-content: space-between;
+    }
+
+
+    .veg-nut label{
+        font-size: 10px;
+    }
+
+    .veg-nut label input{
+        accent-color: #FC830A;
+    }
+
+    .filter-btns{
+        flex-direction: column;
+        width: 80%;
+        justify-content: center;
+        align-items: center;
+        row-gap: 5px;
+
+    }
+
+    .filter-btns button{
+        padding: 8px 0px;
+        border-radius: 8px;
+        font-size: 8px;
+        width: 100%;
+        margin-left: 0px;
+    }
+
+    #category, #spiciness {
+        font-size: 8px;
+    }
+
+    .navigation .main-h{
+        font-size: 25px;
+    }
+
+        
+}

@@ -1,0 +1,42 @@
+<div class="foodMain">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="item">
+            <tr *ngFor="let item of cartItems; let i = index">
+                <td class="td1">{{ i + 1 }}</td>
+                <td class="td2">
+                    <div class="foodNm">
+                        <img [src]="item.product.image" width="50px" height="50px">
+                        <p>{{ item.product.name }}</p>
+                    </div>
+                </td>
+                <td class="td3">{{ item.price * item.quantity }}$</td>
+                <td class="td5">
+                    <div class="actBtn">
+                        <div class="mount">
+                            <button class="minusBtn" (click)="decreaseQty(item)" [disabled]="item.isUpdating">-</button>
+                            <span>{{ item.quantity }}</span>
+                            <button class="plusBtn" (click)="increaseQty(item)" [disabled]="item.isUpdating">+</button>
+                        </div>
+                        <button class="dlt" (click)="deleteItem(item.product.id)">Delete</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<footer class="footer">
+    <p>© 2026 Fresh Food</p>
+    <div class="footer-icons">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    </div>  
+</footer>

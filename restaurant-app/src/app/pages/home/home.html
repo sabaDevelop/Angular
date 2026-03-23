@@ -1,0 +1,90 @@
+<div class="header">
+    <div class="nav-box">
+        <div class="navigation">
+            <p class="main-h"><span class="title-org">Fresh</span> Food</p>
+            <div class="list">
+                <ul>
+                    <li><a routerLink="/">Home</a></li>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Locations</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a routerLink="/basket">Cart</a></li>
+                </ul>
+            </div>
+            <div class="ics">
+                <i class="fa-solid fa-bars burg-menu"></i>
+                <a routerLink="/basket"><i class="fa-solid fa-cart-arrow-down"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="main-title">
+        <h2><span class="title-org">Fresh</span> Food<br>For Your<br>Fresh <span class="title-org">Life</span></h2>
+        <button class="main-btn">Order Now</button>
+    </div>
+</div>
+
+<div class="content">
+    <h2 class="shp">Menu</h2>
+    <div class="main">
+        <div class="content-nav">
+            <div class="chs-category">
+                <select id="category" [(ngModel)]="selectedCategory">
+                    <option value="" disabled selected>Choose Category</option>
+                    <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+                </select>
+            </div>
+            <div class="spic-catg">
+                <select id="spiciness" [(ngModel)]="selectedSpiciness">
+                    <option value="" disabled selected>Choose Spiciness</option>
+                    <option value="0">Not Spicy</option>
+                    <option value="1">Low</option>
+                    <option value="2">Medium</option>
+                    <option value="3">Hot</option>
+                    <option value="4">Very Hot</option>
+                </select>
+            </div>
+            <div class="veg-nut">
+                <label>
+                    <input type="checkbox" id="vegetarian" [(ngModel)]="isVegetarian"> Vegetarian
+                </label>
+                <label>
+                    <input type="checkbox" id="nuts" [(ngModel)]="hasNuts"> Nuts
+                </label>
+            </div>
+            
+            <div class="filter-btns">
+                <button class="btn" (click)="applyFilters()">Filter</button>
+                <button class="clear-filter" [disabled]="isClearDisabled" (click)="clearFilters()">Clear</button>
+            </div>
+        </div>
+
+        <div id="foods">
+            <div class="card" *ngFor="let product of filteredProducts">
+                <div class="cardBody">
+                    <img [src]="product.image" class="food-img">
+                    <h1 class="title">{{ product.name }}</h1>
+                    <p class="spiciness">spiciness: {{ product.spiciness }}</p>
+                    
+                    <div class="nutVeg">
+                        <p>Vegetarian: {{ (product.vegeterian === true || product.vegeterian === 1) ? '🟢' : '🔴' }}</p>
+                        <p>Nuts: {{ (product.nuts === true || product.nuts === 1) ? '🟢' : '🔴' }}</p>
+                    </div>
+
+                    <div class="priceBtn">
+                        <p class="pr">{{ product.price }}$</p>
+                        <button class="btn" (click)="addToCart(product, $event)">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="footer">
+    <p>© 2026 Fresh Food</p>
+    <div class="footer-icons">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    </div>  
+</footer>
